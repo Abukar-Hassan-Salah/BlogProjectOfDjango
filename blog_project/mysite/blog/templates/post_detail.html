@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="post-detail">
+        <h1>{{ post.title }}</h1>
+        <p>{{ post.text }}</p>
+        <p>Published: {{ post.published_date }}</p>
+        <p>Author: {{ post.author }}</p>
+        {% if user.is_authenticated and user == post.author %}
+            <a href="{% url 'post_edit' pk=post.pk %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'post_remove' pk=post.pk %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+    </div>
+{% endblock %}
